@@ -708,7 +708,7 @@ function animateGauge() {
 
     ctx.beginPath();
     ctx.arc(50, 50, 42, 0, 2 * Math.PI);
-    ctx.strokeStyle = '#24385a';
+    ctx.strokeStyle = '#dbe6ef';
     ctx.lineWidth = 10;
     ctx.stroke();
 
@@ -717,7 +717,7 @@ function animateGauge() {
 
     ctx.beginPath();
     ctx.arc(50, 50, 42, startAngle, endAngle);
-    ctx.strokeStyle = '#54f5c6';
+    ctx.strokeStyle = '#16785d';
     ctx.lineWidth = 10;
     ctx.lineCap = 'round';
     ctx.stroke();

@@ -1,9 +1,9 @@
-# GRID V4.6 — Aurora Edition (UI revision 4.6.2)
+# GRID V4.6 — Aurora Light Edition (UI revision 4.6.3)
 
-The selected Aurora dashboard concept is implemented as a dark, responsive UI on the supplied GRID V4.6 Glass Three.js build. It is a presentation redesign, not a replacement database or workflow.
+The selected Aurora dashboard concept is implemented as a light, responsive UI on the supplied GRID V4.6 Aurora Three.js build. It is a presentation redesign, not a replacement database or workflow.
 
 ## Changes
-- Deep navy workspace, layered translucent glass, animated teal/blue/purple aurora ribbons and luminous navigation.
+- Pearl-white workspace, translucent light glass, animated pastel teal/blue/purple aurora ribbons, dark navy text, and soft navigation highlights.
 - Seven existing KPI buttons with new vector icons, real inventory values and original quick-view handlers. No mock KPI values or invented trend data are included.
 - Existing inventory overview and analysis are placed above the scanner console. The scanner remains accessible from the sidebar.
 - Aurora login, master import, filters, tables, verification and action dialogs; responsive sidebar and mobile navigation.

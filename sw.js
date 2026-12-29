@@ -1,5 +1,5 @@
-const CACHE_NAME = "grid-v4-6-aurora-shell-2";
-const ASSET_VERSION = "4.6.2";
+const CACHE_NAME = "grid-v4-6-aurora-light-shell-3";
+const ASSET_VERSION = "4.6.3";
 const APP_SHELL = [
     "./",
     "./index.html",

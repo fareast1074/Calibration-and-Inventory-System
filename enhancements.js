@@ -1599,15 +1599,15 @@ function animateGauge() {
         const startAngle = -0.5 * Math.PI;
         const endAngle = (currentGaugeValue / 100) * (2 * Math.PI) + startAngle;
         const gaugeColor = currentGaugeValue >= 90
-            ? "#54f5c6"
+            ? "#16785d"
             : currentGaugeValue >= 50
-                ? "#9c91ff"
-                : "#ffd482";
+                ? "#6550b6"
+                : "#98611a";
 
         context.clearRect(0, 0, size, size);
         context.beginPath();
         context.arc(center, center, radius, 0, 2 * Math.PI);
-        context.strokeStyle = "#24385a";
+        context.strokeStyle = "#dbe6ef";
         context.lineWidth = 10;
         context.stroke();
 
@@ -1695,7 +1695,7 @@ function updateFailureChart(failedItems) {
 
     const labels = Object.keys(counts).filter(label => counts[label] > 0);
     const data = labels.map(label => counts[label]);
-    const colors = ["#ff779d", "#fb7297", "#f9a562", "#ffd482", "#ae93ff", "#83b5ff", "#4cdbfb", "#66e7be", "#d3a2ff"];
+    const colors = ["#c34a72", "#d56591", "#c37d37", "#d7a442", "#9374ce", "#6087cf", "#339db9", "#33a688", "#ad6dc8"];
     const canvas = v2El("failureChart");
     const legend = v2El("failureLegend");
 
@@ -1742,11 +1742,11 @@ function updateFailureChart(failedItems) {
                 scales: {
                     x: {
                         beginAtZero: true,
-                        ticks: { precision: 0, color: "#d3e2fa" },
-                        grid: { color: "rgba(151,183,233,0.15)" }
+                        ticks: { precision: 0, color: "#50647f" },
+                        grid: { color: "rgba(111,137,178,0.18)" }
                     },
                     y: {
-                        ticks: { color: "#d3e2fa", font: { size: 10 } },
+                        ticks: { color: "#50647f", font: { size: 10 } },
                         grid: { display: false }
                     }
                 }
