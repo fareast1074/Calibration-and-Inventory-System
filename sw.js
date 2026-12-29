@@ -1,9 +1,12 @@
-const CACHE_NAME = "grid-v4-6-inventory-shell-1";
-const ASSET_VERSION = "4.6.0";
+const CACHE_NAME = "grid-v4-6-glass-shell-1";
+const ASSET_VERSION = "4.6.1";
 const APP_SHELL = [
     "./",
     "./index.html",
     `./style.css?v=${ASSET_VERSION}`,
+    `./glass.css?v=${ASSET_VERSION}`,
+    `./glass-ui.js?v=${ASSET_VERSION}`,
+    "./scene-fallback.svg",
     `./script.js?v=${ASSET_VERSION}`,
     `./email-directory.js?v=${ASSET_VERSION}`,
     `./enhancements.js?v=${ASSET_VERSION}`,

@@ -5033,7 +5033,7 @@ document.addEventListener("DOMContentLoaded", () => {
     updateDisplay();
 
     if ("serviceWorker" in navigator && window.location.protocol.startsWith("http")) {
-        navigator.serviceWorker.register("./sw.js?v=4.5.0", { updateViaCache: "none" })
+        navigator.serviceWorker.register("./sw.js?v=4.6.1", { updateViaCache: "none" })
             .then(registration => registration.update())
             .catch(() => {
             // The app remains fully usable without service worker support.
