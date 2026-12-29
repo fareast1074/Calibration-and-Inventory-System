@@ -1,5 +1,5 @@
-const CACHE_NAME = "grid-v4-6-glass-shell-1";
-const ASSET_VERSION = "4.6.1";
+const CACHE_NAME = "grid-v4-6-aurora-shell-2";
+const ASSET_VERSION = "4.6.2";
 const APP_SHELL = [
     "./",
     "./index.html",
@@ -7,6 +7,8 @@ const APP_SHELL = [
     `./glass.css?v=${ASSET_VERSION}`,
     `./glass-ui.js?v=${ASSET_VERSION}`,
     "./scene-fallback.svg",
+    "./aurora-bg.svg",
+    `./aurora.css?v=${ASSET_VERSION}`, 
     `./script.js?v=${ASSET_VERSION}`,
     `./email-directory.js?v=${ASSET_VERSION}`,
     `./enhancements.js?v=${ASSET_VERSION}`,

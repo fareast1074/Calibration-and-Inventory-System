@@ -1,12 +1,12 @@
 {
-  "name": "GRID V4.6 Inventory System",
+  "name": "GRID V4.6 Aurora Inventory System",
   "short_name": "GRID Inventory",
   "description": "Scanner-based inventory auditing with Firebase sync, missing-equipment notification, reporting, and SQLite backup/sync.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#e7eefb",
-  "theme_color": "#172c58",
+  "background_color": "#080e24",
+  "theme_color": "#0a1128",
   "icons": [
     {
       "src": "icon.svg",

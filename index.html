@@ -4,18 +4,20 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
-<meta content="#172c58" name="theme-color"/>
+<meta content="#0a1128" name="theme-color"/>
 <meta content="Scanner-based inventory audit system with Firebase synchronization, missing-equipment notification, reporting, and SQLite backup/sync." name="description"/>
-<title>GRID V4.6 | Inventory Workspace</title>
-<link href="manifest.json?v=4.6.1" rel="manifest"/>
-<link href="icon.svg?v=4.6.1" rel="icon" type="image/svg+xml"/>
-<link href="style.css?v=4.6.1" rel="stylesheet"/>
-<link href="glass.css?v=4.6.1" rel="stylesheet"/>
+<title>GRID V4.6 | Aurora Workspace</title>
+<link href="manifest.json?v=4.6.2" rel="manifest"/>
+<link href="icon.svg?v=4.6.2" rel="icon" type="image/svg+xml"/>
+<link href="style.css?v=4.6.2" rel="stylesheet"/>
+<link href="glass.css?v=4.6.2" rel="stylesheet"/>
+<link href="aurora.css?v=4.6.2" rel="stylesheet"/>
 <script src="https://unpkg.com/html5-qrcode"></script>
 <script src="https://cdn.sheetjs.com/xlsx-0.20.1/package/dist/xlsx.full.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 <body>
+<div class="aurora-atmosphere" aria-hidden="true"></div>
 <div id="alertBanner" role="alert">
         DUPLICATE DETECTED: Scanned by <span id="prevPIC">-</span> at <span id="prevTime">-</span>
 </div>
@@ -24,7 +26,7 @@
 </div>
 <div aria-atomic="true" aria-live="polite" class="toast-region" id="toastRegion"></div>
 <div id="loginOverlay">
-<div class="login-shell"><section class="login-intro" aria-hidden="true"><div class="grid-brand"><img src="icon.svg?v=4.6.1" alt="" width="40" height="40"/><div><strong>GRID<span>.</span></strong><small>INVENTORY WORKSPACE</small></div></div><div class="login-intro-copy"><span class="glass-tag">QUALITY OPERATIONS / INVENTORY</span><h1>Precision in<br/>every scan<span>.</span></h1><p>One workspace for equipment inventory, verification and audit visibility.</p></div><div class="scene-host login-scene" aria-hidden="true"><div class="scene-fallback"></div></div><div class="login-intro-foot"><span>GRID / V4.6</span><span>Equipment intelligence</span></div></section><div class="login-card">
+<div class="login-shell"><section class="login-intro" aria-hidden="true"><div class="grid-brand"><img src="icon.svg?v=4.6.2" alt="" width="40" height="40"/><div><strong>GRID<span>.</span></strong><small>INVENTORY WORKSPACE</small></div></div><div class="login-intro-copy"><span class="glass-tag">QUALITY OPERATIONS / INVENTORY</span><h1>Precision in<br/>every scan<span>.</span></h1><p>One workspace for equipment inventory, verification and audit visibility.</p></div><div class="scene-host login-scene" aria-hidden="true"><div class="scene-fallback"></div></div><div class="login-intro-foot"><span>GRID / V4.6</span><span>Equipment intelligence</span></div></section><div class="login-card">
 <div class="scanner-line"></div>
 <div class="login-kicker">WORKSPACE ACCESS</div>
 <div class="glitch-title">Welcome back.</div>
@@ -38,8 +40,8 @@
 </div></div>
 </div>
 
-<main hidden="" id="mainApp"><div class="grid-shell"><aside class="grid-sidebar" aria-label="Workspace navigation"><div class="grid-brand"><img src="icon.svg?v=4.6.1" alt="" width="40" height="40"/><div><strong>GRID<span>.</span></strong><small>INVENTORY WORKSPACE</small></div></div><div class="grid-nav-caption">WORKSPACE</div><nav class="grid-nav"><a class="grid-nav-link " href="#overview" data-grid-nav="overview" title="Overview"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>Overview</span></a><a class="grid-nav-link " href="#scannerConsole" data-grid-nav="scannerConsole" title="Scan equipment"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5M6 12h12M8 8v8m4-8v8m4-8v8"/></svg><span>Scan equipment</span></a><a class="grid-nav-link " href="#masterDataSection" data-grid-nav="masterDataSection" title="Master data"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v7c0 4 16 4 16 0V5M4 12v7c0 4 16 4 16 0v-7"/></svg><span>Master data</span></a><a class="grid-nav-link " href="#auditLogsSection" data-grid-nav="auditLogsSection" title="Audit records"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6m-6 4h6m-6 4h4"/></svg><span>Audit records</span></a><a class="grid-nav-link " href="#pendingSection" data-grid-nav="pendingSection" title="Pending items"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Pending items</span></a><a class="grid-nav-link " href="#outOfPeriodSection" data-grid-nav="outOfPeriodSection" title="Other-month scans"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m-9 3v5m-2-3h4"/></svg><span>Other-month scans</span></a><a class="grid-nav-link developer-only" href="#sqlBackupPanel" data-grid-nav="sqlBackupPanel" hidden title="SQLite backup"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 15h18v5H3zM12 3v9m-4-4 4 4 4-4M6 17.5h1"/></svg><span>SQLite backup</span></a></nav><div class="grid-sidebar-bottom"><span class="grid-version">V4.6 / GLASS EDITION</span><span class="grid-sidebar-note">Calibration &amp; inventory<br/>Quality operations</span></div></aside><div class="grid-content">
-<header class="user-bar"><div class="workspace-heading"><button type="button" class="glass-icon-button rail-toggle" id="gridRailToggle" aria-label="Collapse navigation" aria-expanded="true" title="Toggle navigation"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><div><span class="eyebrow">QUALITY OPERATIONS</span><strong>Inventory system</strong></div></div>
+<main hidden="" id="mainApp"><div class="grid-shell"><aside class="grid-sidebar" aria-label="Workspace navigation"><div class="grid-brand"><img src="icon.svg?v=4.6.2" alt="" width="40" height="40"/><div><strong>GRID<span>.</span></strong><small>INVENTORY WORKSPACE</small></div></div><div class="grid-nav-caption">WORKSPACE</div><nav class="grid-nav"><a class="grid-nav-link " href="#overview" data-grid-nav="overview" title="Overview"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>Overview</span></a><a class="grid-nav-link " href="#scannerConsole" data-grid-nav="scannerConsole" title="Scan equipment"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5M6 12h12M8 8v8m4-8v8m4-8v8"/></svg><span>Scan equipment</span></a><a class="grid-nav-link " href="#masterDataSection" data-grid-nav="masterDataSection" title="Master data"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v7c0 4 16 4 16 0V5M4 12v7c0 4 16 4 16 0v-7"/></svg><span>Master data</span></a><a class="grid-nav-link " href="#auditLogsSection" data-grid-nav="auditLogsSection" title="Audit records"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6m-6 4h6m-6 4h4"/></svg><span>Audit records</span></a><a class="grid-nav-link " href="#pendingSection" data-grid-nav="pendingSection" title="Pending items"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Pending items</span></a><a class="grid-nav-link " href="#outOfPeriodSection" data-grid-nav="outOfPeriodSection" title="Other-month scans"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m-9 3v5m-2-3h4"/></svg><span>Other-month scans</span></a><a class="grid-nav-link developer-only" href="#sqlBackupPanel" data-grid-nav="sqlBackupPanel" hidden title="SQLite backup"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 15h18v5H3zM12 3v9m-4-4 4 4 4-4M6 17.5h1"/></svg><span>SQLite backup</span></a></nav><div class="grid-sidebar-bottom"><span class="grid-version">V4.6 / AURORA EDITION</span><span class="grid-sidebar-note">Calibration &amp; inventory<br/>Quality operations</span></div></aside><div class="grid-content">
+<header class="user-bar"><div class="workspace-heading"><button type="button" class="glass-icon-button rail-toggle" id="gridRailToggle" aria-label="Collapse navigation" aria-expanded="true" title="Toggle navigation"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><div><span class="eyebrow">QUALITY OPERATIONS</span><strong>Inventory dashboard</strong></div></div>
 <div class="user-identity">
 <div class="connection-dot" id="syncStatus" title="Cloud connection status"></div>
 <div>
@@ -58,7 +60,67 @@
 <button class="btn-logout" id="logoutButton" onclick="logout()">Logout</button>
 </div>
 </header>
-<section class="glass-hero" id="overview" aria-labelledby="overviewTitle"><div class="hero-copy"><span class="glass-tag"><i></i> INVENTORY CONTROL CENTER</span><h1 id="overviewTitle">Inventory overview<span>.</span></h1><p>Monitor equipment, verify records and manage inventory from one workspace.</p><div class="hero-meta"><span>GRID V4.6</span><span class="hero-separator"></span><span>Calibration &amp; inventory</span></div></div><div class="scene-host hero-scene" aria-hidden="true"><div class="scene-fallback"></div></div><div class="hero-scene-caption" aria-hidden="true">EQUIPMENT NETWORK <span> / 01</span></div></section>
+<section class="glass-hero" id="overview" aria-labelledby="overviewTitle"><div class="hero-copy"><span class="glass-tag"><i></i> AURORA WORKSPACE</span><h1 id="overviewTitle">Inventory overview<span>.</span></h1><p>Scan, verify and monitor calibration equipment in one connected workspace.</p><div class="hero-meta"><span>GRID V4.6</span><span class="hero-separator"></span><span>Calibration &amp; inventory</span></div></div><div class="scene-host hero-scene" aria-hidden="true"><div class="scene-fallback"></div></div><div class="hero-scene-caption" aria-hidden="true">AURORA / EQUIPMENT INTELLIGENCE</div></section>
+<div class="glass-section-heading"><div><span class="eyebrow">AUDIT INTELLIGENCE</span><h2>Inventory performance</h2></div><span>Live workspace metrics</span></div>
+<section aria-label="Audit statistics" class="stats-bar">
+<button class="stat-card" onclick="setQuickView('all')">
+<span class="aurora-metric-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5 9-5ZM3 12l9 5 9-5M3 16l9 5 9-5"/></svg></span>
+<span class="stat-val" id="totalScans">0</span>
+<span class="stat-lbl">Items Scanned</span>
+</button>
+<button class="stat-card stat-pass" onclick="setQuickView('passed')">
+<span class="aurora-metric-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg></span>
+<span class="stat-val" id="totalPassed">0</span>
+<span class="stat-lbl">Passed</span>
+</button>
+<button class="stat-card stat-fail" onclick="setQuickView('abnormal')">
+<span class="aurora-metric-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2 20h20L12 3Zm0 6v5m0 3h.01"/></svg></span>
+<span class="stat-val" id="totalFails">0</span>
+<span class="stat-lbl">Abnormal</span>
+</button>
+<button class="stat-card stat-missing" onclick="setQuickView('missing')">
+<span class="aurora-metric-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5"/></svg></span>
+<span class="stat-val" id="totalMissing">0</span>
+<span class="stat-lbl">Missing</span>
+</button>
+<button class="stat-card stat-pending" onclick="setQuickView('pending')">
+<span class="aurora-metric-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m8 0h5v-5M8 12h8"/></svg></span>
+<span class="stat-val" id="totalNotScanned">0</span>
+<span class="stat-lbl">Not Scanned</span>
+</button>
+<button class="stat-card stat-unregistered" onclick="setQuickView('unregistered')">
+<span class="aurora-metric-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 9 5v8l-9 5-9-5V8l9-5ZM3 8l9 5 9-5m-9 5v8"/></svg></span>
+<span class="stat-val" id="totalUnregistered">0</span>
+<span class="stat-lbl">Unregistered</span>
+</button>
+<button class="stat-card stat-extra" onclick="v44OpenExtraList()" title="Registered equipment scanned outside the current or following due month">
+<span class="aurora-metric-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-12 5h6"/></svg></span>
+<span class="stat-val" id="totalOutOfPeriod">0</span>
+<span class="stat-lbl">Other-month scans</span>
+</button>
+</section>
+<section aria-label="Audit overview" class="dashboard-grid">
+<article class="progress-container" onclick="setQuickView('pending')" role="button" tabindex="0">
+<div class="gauge-wrap">
+<canvas height="110" id="gaugeCanvas" width="110"></canvas>
+<div class="gauge-text" id="progressPercent">0%</div>
+</div>
+<div>
+<div class="panel-title success-text" id="progressLabel">INVENTORY PROGRESS</div>
+<div class="panel-subtitle" id="progressSubLabel">Scanned: 0 / 0</div>
+<span class="panel-hint">Select to view pending items</span>
+</div>
+</article>
+<article class="progress-container analysis-panel">
+<div class="chart-wrap">
+<canvas id="failureChart"></canvas>
+</div>
+<div class="chart-copy">
+<div class="panel-title danger-text">ABNORMAL ANALYSIS</div>
+<div class="failure-legend" id="failureLegend">No failures detected.</div>
+</div>
+</article>
+</section>
 <section aria-labelledby="scannerConsoleTitle" class="scanner-console" id="scannerConsole">
 <div class="scanner-console-main">
 <div class="scanner-status-block">
@@ -105,59 +167,6 @@
 </div>
 <div aria-label="Camera scanner" id="reader"></div>
 <input aria-hidden="true" autocomplete="off" class="hidden-scanner-input" id="barcodeCollector" type="text"/>
-</section>
-<div class="glass-section-heading"><div><span class="eyebrow">AUDIT INTELLIGENCE</span><h2>Inventory performance</h2></div><span>Live workspace metrics</span></div>
-<section aria-label="Audit statistics" class="stats-bar">
-<button class="stat-card" onclick="setQuickView('all')">
-<span class="stat-val" id="totalScans">0</span>
-<span class="stat-lbl">Items Scanned</span>
-</button>
-<button class="stat-card stat-pass" onclick="setQuickView('passed')">
-<span class="stat-val" id="totalPassed">0</span>
-<span class="stat-lbl">Passed</span>
-</button>
-<button class="stat-card stat-fail" onclick="setQuickView('abnormal')">
-<span class="stat-val" id="totalFails">0</span>
-<span class="stat-lbl">Abnormal</span>
-</button>
-<button class="stat-card stat-missing" onclick="setQuickView('missing')">
-<span class="stat-val" id="totalMissing">0</span>
-<span class="stat-lbl">Missing</span>
-</button>
-<button class="stat-card stat-pending" onclick="setQuickView('pending')">
-<span class="stat-val" id="totalNotScanned">0</span>
-<span class="stat-lbl">Not Scanned</span>
-</button>
-<button class="stat-card stat-unregistered" onclick="setQuickView('unregistered')">
-<span class="stat-val" id="totalUnregistered">0</span>
-<span class="stat-lbl">Unregistered</span>
-</button>
-<button class="stat-card stat-extra" onclick="v44OpenExtraList()" title="Registered equipment scanned outside the current or following due month">
-<span class="stat-val" id="totalOutOfPeriod">0</span>
-<span class="stat-lbl">Other-month scans</span>
-</button>
-</section>
-<section aria-label="Audit overview" class="dashboard-grid">
-<article class="progress-container" onclick="setQuickView('pending')" role="button" tabindex="0">
-<div class="gauge-wrap">
-<canvas height="110" id="gaugeCanvas" width="110"></canvas>
-<div class="gauge-text" id="progressPercent">0%</div>
-</div>
-<div>
-<div class="panel-title success-text" id="progressLabel">INVENTORY PROGRESS</div>
-<div class="panel-subtitle" id="progressSubLabel">Scanned: 0 / 0</div>
-<span class="panel-hint">Select to view pending items</span>
-</div>
-</article>
-<article class="progress-container analysis-panel">
-<div class="chart-wrap">
-<canvas id="failureChart"></canvas>
-</div>
-<div class="chart-copy">
-<div class="panel-title danger-text">ABNORMAL ANALYSIS</div>
-<div class="failure-legend" id="failureLegend">No failures detected.</div>
-</div>
-</article>
 </section>
 <div class="glass-section-heading"><div><span class="eyebrow">DATA MANAGEMENT</span><h2>Master data &amp; reports</h2></div></div>
 <section class="load-zone" id="masterDataSection">
@@ -376,7 +385,7 @@
 <div class="empty-state" id="outOfPeriodEmptyState">No out-of-period scans recorded.</div>
 </div>
 </section>
-<footer class="grid-footer"><span>GRID · Inventory Workspace</span><span>V4.6 Glass Edition · Dev by F4REAST</span></footer></div></div></main>
+<footer class="grid-footer"><span>GRID · Inventory Workspace</span><span>V4.6 Aurora Edition · Dev by F4REAST</span></footer></div></div></main>
 
 <div aria-labelledby="qcModalTitle" aria-modal="true" id="qcModal" role="dialog" tabindex="-1">
 <div class="modal-content">
@@ -635,11 +644,11 @@
         firebase.initializeApp(firebaseConfig);
         const db = firebase.database();
 </script>
-<script src="script.js?v=4.6.1"></script>
-<script src="email-directory.js?v=4.6.1"></script>
-<script src="enhancements.js?v=4.6.1"></script>
+<script src="script.js?v=4.6.2"></script>
+<script src="email-directory.js?v=4.6.2"></script>
+<script src="enhancements.js?v=4.6.2"></script>
 
-<script src="sql-backup.js?v=4.6.1"></script>
-<script src="glass-ui.js?v=4.6.1" defer></script>
+<script src="sql-backup.js?v=4.6.2"></script>
+<script src="glass-ui.js?v=4.6.2" defer></script>
 </body>
 </html>

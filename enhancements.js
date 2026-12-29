@@ -1599,15 +1599,15 @@ function animateGauge() {
         const startAngle = -0.5 * Math.PI;
         const endAngle = (currentGaugeValue / 100) * (2 * Math.PI) + startAngle;
         const gaugeColor = currentGaugeValue >= 90
-            ? "#2e7d32"
+            ? "#54f5c6"
             : currentGaugeValue >= 50
-                ? "#8d6e63"
-                : "#f9a825";
+                ? "#9c91ff"
+                : "#ffd482";
 
         context.clearRect(0, 0, size, size);
         context.beginPath();
         context.arc(center, center, radius, 0, 2 * Math.PI);
-        context.strokeStyle = "#efebe9";
+        context.strokeStyle = "#24385a";
         context.lineWidth = 10;
         context.stroke();
 
@@ -1695,7 +1695,7 @@ function updateFailureChart(failedItems) {
 
     const labels = Object.keys(counts).filter(label => counts[label] > 0);
     const data = labels.map(label => counts[label]);
-    const colors = ["#d32f2f", "#c62828", "#f57c00", "#f9a825", "#7b1fa2", "#5d4037", "#1565c0", "#795548", "#6a1b9a"];
+    const colors = ["#ff779d", "#fb7297", "#f9a562", "#ffd482", "#ae93ff", "#83b5ff", "#4cdbfb", "#66e7be", "#d3a2ff"];
     const canvas = v2El("failureChart");
     const legend = v2El("failureLegend");
 
@@ -1742,11 +1742,11 @@ function updateFailureChart(failedItems) {
                 scales: {
                     x: {
                         beginAtZero: true,
-                        ticks: { precision: 0 },
-                        grid: { color: "rgba(121,85,72,0.08)" }
+                        ticks: { precision: 0, color: "#d3e2fa" },
+                        grid: { color: "rgba(151,183,233,0.15)" }
                     },
                     y: {
-                        ticks: { font: { size: 10 } },
+                        ticks: { color: "#d3e2fa", font: { size: 10 } },
                         grid: { display: false }
                     }
                 }
@@ -5033,7 +5033,7 @@ document.addEventListener("DOMContentLoaded", () => {
     updateDisplay();
 
     if ("serviceWorker" in navigator && window.location.protocol.startsWith("http")) {
-        navigator.serviceWorker.register("./sw.js?v=4.6.1", { updateViaCache: "none" })
+        navigator.serviceWorker.register("./sw.js?v=4.6.2", { updateViaCache: "none" })
             .then(registration => registration.update())
             .catch(() => {
             // The app remains fully usable without service worker support.
